@@ -1,0 +1,39 @@
+# ============================================================
+#  ▼▼▼  아래 backend 블록을, DecapBridge가 생성해준 것으로 통째로 교체하세요  ▼▼▼
+#  (decapbridge.com 에서 사이트를 만들면 backend 설정이 자동 생성됩니다)
+#  아래는 형태 예시일 뿐이며, 그대로 두면 로그인이 되지 않습니다.
+backend:
+  name: git-gateway
+  branch: main
+#  ▲▲▲  위 backend 블록 교체  ▲▲▲
+# ============================================================
+
+# 업로드한 이미지가 저장될 저장소 폴더
+media_folder: "images/uploads"
+# 사이트에서 그 이미지가 보이는 경로
+public_folder: "/images/uploads"
+
+# 커밋 메시지(선택)
+locale: "en"
+
+collections:
+  - name: "journal"
+    label: "저널 글"
+    label_singular: "글"
+    description: "향과 원료에 대한 글"
+    folder: "content/journal"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "제목", name: "title", widget: "string" }
+      - {
+          label: "날짜",
+          name: "date",
+          widget: "datetime",
+          format: "YYYY-MM-DD",
+          date_format: "YYYY-MM-DD",
+          time_format: false,
+        }
+      - { label: "연결 원료 (선택)", name: "material", widget: "string", required: false }
+      - { label: "대표 이미지 (선택)", name: "image", widget: "image", required: false }
+      - { label: "본문", name: "body", widget: "markdown" }
